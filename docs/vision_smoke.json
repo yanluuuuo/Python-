@@ -1,0 +1,21 @@
+{
+  "fixture_url": "https://storage.googleapis.com/mediapipe-assets/pose.jpg",
+  "points": 33,
+  "width": 1000,
+  "height": 667,
+  "inference_ms": [
+    153.9,
+    23.1,
+    24.3,
+    22.0,
+    22.8,
+    21.2
+  ],
+  "warm_median_ms": 22.8,
+  "http_image": "PASS",
+  "http_blank": "PASS",
+  "chinese_directory": "PASS",
+  "checked_at": "2026-12-02T12:34:29.701928+00:00",
+  "application_version": "0.3.0",
+  "note": "Static-image integration checks; not a human counting accuracy benchmark"
+}

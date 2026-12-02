@@ -1,0 +1,56 @@
+{
+  "application_version": "0.3.0",
+  "checked_date": "2026-12-02",
+  "browser": "Codex in-app browser (Chromium)",
+  "url": "http://127.0.0.1:8765",
+  "database": "tmp/audit-20261202/browser-data (isolated)",
+  "camera_accessed": false,
+  "input": "Synthetic 33-point landmark replay; not human model accuracy evidence",
+  "demo_summary": {
+    "count": 3,
+    "qualified": 2,
+    "average_score": 88
+  },
+  "rep_min_angles": [
+    86,
+    124,
+    90
+  ],
+  "rep_seconds": [
+    4.2,
+    3.4,
+    4.0
+  ],
+  "rep_scores": [
+    100,
+    65,
+    100
+  ],
+  "checks": {
+    "complete_demo": "PASS",
+    "pause_resume": "PASS",
+    "navigate_away_pauses": "PASS",
+    "save_while_paused": "PASS",
+    "history_details": "PASS",
+    "csv_and_json_export": "PASS"
+  },
+  "viewport_checks": [
+    {
+      "width": 1280,
+      "document_scroll_width": 1266,
+      "horizontal_page_overflow": false
+    },
+    {
+      "width": 390,
+      "document_scroll_width": 376,
+      "horizontal_page_overflow": false
+    }
+  ],
+  "console_errors_and_warnings": [],
+  "evidence": [
+    "assets/summary.jpg",
+    "assets/history-detail.jpg",
+    "FitMirror-demo-v0.3.mp4"
+  ],
+  "human_camera_continuous_motion": "Not yet tested"
+}

@@ -1,0 +1,25 @@
+FitMirror v0.3.0 / 2026-12-02 / simulated DOM and delayed HTTP
+✔ finish reconciles the last in-flight frame and the committed record (5.0795ms)
+✔ a failed save keeps the session and allows a second save (1.5745ms)
+✔ internal navigation pauses before loading history (3.272ms)
+✔ visibility changes during a busy action are honored afterwards (1.7043ms)
+✔ resume resets the timer anchor instead of including paused time (1.5095ms)
+✔ expired sessions provide a route back to a new training session (1.0645ms)
+✔ summary includes speed and lean feedback as well as depth (1.6902ms)
+✔ history errors are visible and refresh remains available (0.9952ms)
+✔ a slow navigation cannot override a later page selection (4.5633ms)
+✔ error pause locks controls until its response arrives (1.7787ms)
+✔ camera disconnect during session creation prevents the frame loop (1.8623ms)
+✔ leaving an unsaved page releases only that temporary session (1.0616ms)
+✔ pausing a live camera clears stale skeleton while retaining the last pose for summary (1.1418ms)
+✔ plain HTTP payload-limit errors remain actionable (1.3816ms)
+✔ leaving while finish waits for a frame never discards the group (1.9871ms)
+✔ leaving during the save request keeps the commit alive (1.777ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 123.4331

@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+tmp/
+docs/assets/recording*/
+docs/*.zip
+docs/*.pdf
+docs/release-manifest.json
+docs/superpowers/

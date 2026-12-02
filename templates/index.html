@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="使用 MediaPipe 的本地深蹲姿态训练助手">
+  <title>FitMirror · 深蹲姿态训练助手</title>
+  <link rel="icon" href="{{ url_for('static', filename='mark.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="/" aria-label="FitMirror 首页"><img src="/static/mark.svg" alt=""><span>FitMirror<span class="brand-sub">你的动作练习伙伴</span></span></a>
+  <div class="nav-label">练习空间</div>
+  <nav aria-label="主导航">
+    <button class="nav-item active" data-page="training"><span aria-hidden="true">◈</span>训练工作台<span class="nav-dot"></span></button>
+    <button class="nav-item" data-page="history"><span aria-hidden="true">▤</span>训练记录</button>
+    <button class="nav-item" data-page="guide"><span aria-hidden="true">◎</span>使用指南</button>
+  </nav>
+  <div class="sidebar-note"><span class="note-icon">↗</span><strong>专注一次好动作</strong><p>慢一点，稳一点。<br>在自己的节奏里进步。</p></div>
+  <div class="sidebar-foot"><span class="status-dot"></span> 本地运行 · 画面不上传云端<div>MediaPipe Pose · v{{ version }}</div></div>
+</aside>
+<main>
+  <header class="topbar"><span>WORKSPACE <span class="slash">/</span> <span id="breadcrumb">训练工作台</span></span><span class="top-tag"><span class="status-dot"></span><span id="health">正在连接本地服务</span></span></header>
+  <div id="notice" class="notice" role="alert" hidden><span id="notice-text"></span><button id="dismiss-notice" aria-label="关闭提示">×</button></div>
+  <section id="page-training" class="page">
+    <div class="page-title"><div><div class="eyebrow">MOVE WITH INTENTION</div><h1>让每一次深蹲，都有反馈<span>。</span></h1><p>看见动作，找到节奏。开启属于你的专注训练。</p></div><span class="outline-tag">01 <span>深蹲专项</span></span></div>
+    <div class="training-layout">
+      <section class="studio-panel" aria-label="动作预览">
+        <div class="panel-header"><div><span class="status-dot" id="studio-dot"></span><strong id="studio-title">训练预览</strong><span class="mini-tag" id="source-tag">等待开始</span></div><span id="inference-label">POSE STUDIO</span></div>
+        <div class="stage" id="stage">
+          <video id="video" playsinline autoplay muted hidden></video>
+          <canvas id="pose-canvas" width="960" height="720" aria-label="人体姿态与关键点画布"></canvas>
+          <div class="stage-copy" id="stage-copy"><span class="stage-kicker">YOUR NEXT GOOD REP</span><h2>站好位置，<br>准备开始。</h2><p>侧身面对摄像头<br>让肩部到脚踝完整入镜</p><span class="stage-hint">没有摄像头？先试试演示 →</span></div>
+          <div class="stage-top"><span id="tracking-label">等待输入</span><span id="stage-mode">LOCAL / PRIVATE</span></div>
+          <div class="stage-bottom"><span id="phase-label">准备就绪</span><span class="stage-clock" id="timer">00:00</span></div>
+        </div>
+        <div class="coach"><span class="coach-icon">✦</span><div><span class="small-label">动作提示</span><p id="feedback" aria-live="polite">先选择训练方案，再开启摄像头或体验演示。</p></div></div>
+      </section>
+      <section class="setup-panel" aria-labelledby="setup-heading">
+        <div class="section-caption">SESSION SETUP</div><h2 id="setup-heading">今天，练得更稳一点</h2>
+        <label for="profile">训练方案</label><select id="profile"><option value="standard">标准训练 · 深度 100°</option><option value="starter">入门练习 · 深度 110°</option></select>
+        <label for="target">本组目标 <span>次</span></label><div class="target-control"><button id="minus" aria-label="减少目标次数">−</button><input id="target" type="number" min="1" max="50" value="10" aria-label="本组目标次数"><button id="plus" aria-label="增加目标次数">+</button></div>
+        <div class="goal-line"><span>本组进度</span><strong id="progress-label">0 / 10</strong></div><progress id="progress" value="0" max="10" aria-label="训练目标进度"></progress>
+        <button id="start-camera" class="button primary"><span aria-hidden="true">▣</span> 开启摄像头训练</button>
+        <button id="start-demo" class="button secondary"><span aria-hidden="true">▷</span> 体验 3 次动作演示</button>
+        <div class="session-controls" hidden id="session-controls"><button id="pause" class="button secondary">暂停训练</button><button id="finish" class="button dark">结束并保存</button></div>
+        <p class="setup-note" id="setup-note">演示使用预设关键点，包含一次浅蹲，方便了解反馈方式。</p>
+        <div class="setup-divider"></div><div class="privacy"><span>⌁</span><div><strong>画面留在你的电脑</strong><p>摄像头仅在训练时使用。只保存动作指标，不保存照片或视频。</p></div></div>
+      </section>
+    </div>
+    <div class="metrics-grid">
+      <article class="metric-card"><span>完成次数 <i>REPS</i></span><div><strong id="count">0</strong><small>次</small></div><p id="qualified-note">其中 0 次动作达标</p></article>
+      <article class="metric-card"><span>当前膝角 <i>ANGLE</i></span><div><strong id="angle">—</strong><small>°</small></div><p id="angle-note">站直 ≥160° · 下蹲 ≤100°</p></article>
+      <article class="metric-card"><span>动作规则分 <i>QUALITY</i></span><div><strong id="score">—</strong><small>/ 100</small></div><p>深度、节奏与躯干前倾</p></article>
+      <article class="metric-card chart-card"><span>本次膝角轨迹 <i>LIVE</i></span><canvas id="chart" width="320" height="86" aria-label="最近 90 帧膝角曲线"></canvas><p>角度越小，下蹲越深</p></article>
+    </div>
+    <section class="rep-section"><div class="section-row"><h2>动作明细</h2><span>完成一次，记录一次</span></div><div id="rep-empty" class="empty-inline">你的第一条动作记录，将从这里开始。</div><div class="table-scroll"><table id="rep-table" hidden><thead><tr><th>动作</th><th>最小膝角</th><th>动作时长</th><th>规则分</th><th>反馈</th></tr></thead><tbody id="rep-body"></tbody></table></div></section>
+    <p class="footnote">适用于单人侧身徒手深蹲练习。规则分是本应用的启发式反馈，不代表专业运动评估；感到不适请停止练习。</p>
+  </section>
+  <section id="page-history" class="page" hidden><div class="page-title"><div><div class="eyebrow">YOUR PRACTICE LOG</div><h1>每一次练习，都有迹可循<span>。</span></h1><p>训练记录保存在本机。演示数据会单独标明。</p></div><button id="refresh-history" class="button secondary compact">刷新记录 ↻</button></div><div id="history-list"></div></section>
+  <section id="page-guide" class="page" hidden><div class="page-title"><div><div class="eyebrow">A LITTLE GUIDANCE</div><h1>三步，开始一组专注练习<span>。</span></h1><p>先熟悉站位和规则，再按照舒适的幅度完成动作。</p></div></div>
+    <div class="guide-grid"><article><span>01</span><h2>留出空间</h2><p>使用电脑的 Chrome 或 Edge 打开本地页面。将摄像头放在身体侧方、约髋部高度，后退到肩、髋、膝、脚踝都能入镜，保证光线充足。</p></article><article><span>02</span><h2>先站稳，再下蹲</h2><p>选择方案和目标，允许摄像头访问。先站直约半秒，看到准备完成后再缓慢下蹲，随后回到站立。暂停或遮挡会清除未完成的动作。离开训练台时会自动暂停。</p></article><article><span>03</span><h2>读懂反馈</h2><p>完成次数包括浅蹲。标准方案要求最小膝角 ≤100°、动作时长 ≥1.5 秒、前倾 ≤45°。三个条件都满足才标记达标，达标后可手动结束。</p></article></div>
+    <article class="guide-detail"><h2>这些细节会影响结果</h2><dl><dt>为什么没有计数？</dt><dd>先确认已站直、身体侧对镜头，并完整拍到脚踝。正对镜头、低可见度、掉帧超过 0.8 秒或只完成半程动作时，本次动作不会连接计数。</dd><dt>入门与标准方案有何区别？</dt><dd>入门方案：深度 ≤110°、动作 ≥1.2 秒、前倾 ≤50°；标准方案：深度 ≤100°、动作 ≥1.5 秒、前倾 ≤45°。阈值用于课程项目演示，不适用于所有人的身体条件。</dd><dt>规则分怎么计算？</dt><dd>每次从 100 分起计。深度不足扣 35 分、节奏过快扣 25 分、前倾较多扣 25 分；平均分只基于已完成的动作，不评估膝内扣、负重安全或运动损伤风险。</dd><dt>演示是真实识别吗？</dt><dd>演示回放预设的 33 个关键点，运行同一套 Python 计数和反馈逻辑；摄像头模式才调用 MediaPipe 模型识别人像。演示结果不能作为真实识别准确率。</dd><dt>摄像头打不开怎么办？</dt><dd>关闭占用摄像头的软件，在地址栏允许相机权限后重试；确认页面地址是 http://127.0.0.1。也可先使用演示检查应用。摄像头只在点击开启后请求。</dd><dt>怎样保留或删除记录？</dt><dd>结束训练后，进入训练记录导出 CSV 或 JSON。删除操作需要再次确认。记录位于项目 data/fitmirror.sqlite3，只保存指标，不保存原始画面。</dd></dl></article>
+  </section>
+</main>
+<dialog id="summary-dialog"><div class="dialog-heading"><span class="eyebrow">SESSION COMPLETE</span><button class="icon-close" id="close-summary" aria-label="关闭训练总结">×</button></div><h2>这一组，完成了。</h2><p id="summary-source"></p><div class="summary-stats" id="summary-stats"></div><p id="summary-insight"></p><div class="dialog-buttons"><button id="summary-history" class="button secondary">查看训练记录</button><button id="again" class="button primary">回到训练台</button></div></dialog>
+<dialog id="delete-dialog"><h2>删除这条训练记录？</h2><p>删除后无法在本机恢复。你可以先导出备份。</p><div class="dialog-buttons"><button id="cancel-delete" class="button secondary">保留记录</button><button id="confirm-delete" class="button danger">删除记录</button></div></dialog>
+</body>
+</html>

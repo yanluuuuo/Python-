@@ -1,0 +1,53 @@
+FitMirror v0.3.0 / 2026-12-02 / isolated test databases
+test_begins_crouched_does_not_count (test_analysis.AnalyzerTests.test_begins_crouched_does_not_count) ... ok
+test_demo_separates_completion_and_quality (test_analysis.AnalyzerTests.test_demo_separates_completion_and_quality) ... ok
+test_duration_decision_uses_unrounded_value (test_analysis.AnalyzerTests.test_duration_decision_uses_unrounded_value) ... ok
+test_exact_depth_and_lean_endpoints_are_qualified (test_analysis.AnalyzerTests.test_exact_depth_and_lean_endpoints_are_qualified) ... ok
+test_exact_standing_endpoint_allows_setup_and_return (test_analysis.AnalyzerTests.test_exact_standing_endpoint_allows_setup_and_return) ... ok
+test_fast_rep_receives_feedback (test_analysis.AnalyzerTests.test_fast_rep_receives_feedback) ... ok
+test_front_view_is_rejected (test_analysis.AnalyzerTests.test_front_view_is_rejected) ... ok
+test_geometry (test_analysis.AnalyzerTests.test_geometry) ... ok
+test_lean_decision_uses_unrounded_value (test_analysis.AnalyzerTests.test_lean_decision_uses_unrounded_value) ... ok
+test_lean_receives_feedback (test_analysis.AnalyzerTests.test_lean_receives_feedback) ... ok
+test_long_frame_gap_discards_partial_rep (test_analysis.AnalyzerTests.test_long_frame_gap_discards_partial_rep) ... ok
+test_low_confidence_is_rejected (test_analysis.AnalyzerTests.test_low_confidence_is_rejected) ... ok
+test_no_pose_does_not_count (test_analysis.AnalyzerTests.test_no_pose_does_not_count) ... ok
+test_occlusion_discards_partial_rep (test_analysis.AnalyzerTests.test_occlusion_discards_partial_rep) ... ok
+test_out_of_frame_is_rejected (test_analysis.AnalyzerTests.test_out_of_frame_is_rejected) ... ok
+test_pause_clears_metrics_and_requires_fresh_setup (test_analysis.AnalyzerTests.test_pause_clears_metrics_and_requires_fresh_setup) ... ok
+test_pause_discards_partial_rep (test_analysis.AnalyzerTests.test_pause_discards_partial_rep) ... ok
+test_profile_changes_depth (test_analysis.AnalyzerTests.test_profile_changes_depth) ... ok
+test_side_loss_during_setup_cannot_mix_smoothing_samples (test_analysis.AnalyzerTests.test_side_loss_during_setup_cannot_mix_smoothing_samples) ... ok
+test_standing_jitter_does_not_count (test_analysis.AnalyzerTests.test_standing_jitter_does_not_count) ... ok
+test_timestamp_and_nan_are_rejected (test_analysis.AnalyzerTests.test_timestamp_and_nan_are_rejected) ... ok
+test_unfinished_rep_not_counted (test_analysis.AnalyzerTests.test_unfinished_rep_not_counted) ... ok
+test_corrupt_model_is_not_advertised_as_ready (test_vision.VisionValidationTests.test_corrupt_model_is_not_advertised_as_ready) ... ok
+test_empty_and_non_jpeg_are_rejected (test_vision.VisionValidationTests.test_empty_and_non_jpeg_are_rejected) ... ok
+test_model_missing_and_corrupted_are_rejected (test_vision.VisionValidationTests.test_model_missing_and_corrupted_are_rejected) ... ok
+test_truncated_jpeg_is_rejected (test_vision.VisionValidationTests.test_truncated_jpeg_is_rejected) ... ok
+test_active_session_limit (test_web.WebTests.test_active_session_limit) ... ok
+test_bad_options (test_web.WebTests.test_bad_options) ... ok
+test_body_limit (test_web.WebTests.test_body_limit) ... ok
+test_camera_mime_and_bad_frame (test_web.WebTests.test_camera_mime_and_bad_frame) ... ok
+test_cross_site_request_rejected (test_web.WebTests.test_cross_site_request_rejected) ... ok
+test_delete_and_missing_export (test_web.WebTests.test_delete_and_missing_export) ... ok
+test_demo_save_export_and_persist (test_web.WebTests.test_demo_save_export_and_persist) ... ok
+test_discard_does_not_delete_a_saved_record (test_web.WebTests.test_discard_does_not_delete_a_saved_record) ... ok
+test_discard_releases_capacity_without_saving (test_web.WebTests.test_discard_releases_capacity_without_saving) ... ok
+test_empty_csv_preserves_session_metadata (test_web.WebTests.test_empty_csv_preserves_session_metadata) ... ok
+test_finish_after_deleted_record_has_explicit_error (test_web.WebTests.test_finish_after_deleted_record_has_explicit_error) ... ok
+test_finished_session_rejects_frames (test_web.WebTests.test_finished_session_rejects_frames) ... ok
+test_health_and_page (test_web.WebTests.test_health_and_page) ... ok
+test_invalid_camera_frame_interrupts_partial_motion (test_web.WebTests.test_invalid_camera_frame_interrupts_partial_motion) ... ok
+test_malformed_json_is_localized (test_web.WebTests.test_malformed_json_is_localized) ... ok
+test_model_failure_is_actionable (test_web.WebTests.test_model_failure_is_actionable) ... ok
+test_pause_and_resume (test_web.WebTests.test_pause_and_resume) ... ok
+test_pause_does_not_report_stale_tracking (test_web.WebTests.test_pause_does_not_report_stale_tracking) ... ok
+test_paused_duration_excludes_pause_and_save_delay (test_web.WebTests.test_paused_duration_excludes_pause_and_save_delay) ... ok
+test_save_failure_can_retry_without_losing_completed_reps (test_web.WebTests.test_save_failure_can_retry_without_losing_completed_reps) ... ok
+test_unknown_session (test_web.WebTests.test_unknown_session) ... ok
+
+----------------------------------------------------------------------
+Ran 47 tests in 1.380s
+
+OK
