@@ -8,3 +8,8 @@ docs/*.zip
 docs/*.pdf
 docs/release-manifest.json
 docs/superpowers/
+dist/
+docs/source-previews/
+docs/*录制稿*
+docs/换设备录制说明*
+docs/FitMirror-Windows64-*

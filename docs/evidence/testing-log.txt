@@ -1,4 +1,4 @@
-FitMirror v0.3.0 / 2026-12-02 / isolated test databases
+FitMirror v0.3.0 / verified 2026-12-06 / isolated test data
 test_begins_crouched_does_not_count (test_analysis.AnalyzerTests.test_begins_crouched_does_not_count) ... ok
 test_demo_separates_completion_and_quality (test_analysis.AnalyzerTests.test_demo_separates_completion_and_quality) ... ok
 test_duration_decision_uses_unrounded_value (test_analysis.AnalyzerTests.test_duration_decision_uses_unrounded_value) ... ok
@@ -48,6 +48,6 @@ test_save_failure_can_retry_without_losing_completed_reps (test_web.WebTests.tes
 test_unknown_session (test_web.WebTests.test_unknown_session) ... ok
 
 ----------------------------------------------------------------------
-Ran 47 tests in 1.380s
+Ran 47 tests in 4.851s
 
 OK

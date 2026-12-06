@@ -1,0 +1,33 @@
+{
+  "application_version": "0.3.0",
+  "observed_date": "2026-12-06",
+  "source": "Project owner supplied webcam demonstration; values read from displayed training history",
+  "profile": "standard",
+  "count": 3,
+  "qualified": 3,
+  "average_score": 100,
+  "reps": [
+    {
+      "index": 1,
+      "min_angle": 67.1,
+      "duration": 2.34,
+      "score": 100
+    },
+    {
+      "index": 2,
+      "min_angle": 54.8,
+      "duration": 2.57,
+      "score": 100
+    },
+    {
+      "index": 3,
+      "min_angle": 62.2,
+      "duration": 2.57,
+      "score": 100
+    }
+  ],
+  "original_database_export_provided": false,
+  "statistical_accuracy_estimated": false,
+  "video_location": "Course submission document, video presentation section; recordings not stored in GitHub",
+  "scope": "One recorded demonstration. This does not establish cross-person, camera or lighting accuracy."
+}

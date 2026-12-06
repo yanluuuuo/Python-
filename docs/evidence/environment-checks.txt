@@ -1,0 +1,13 @@
+FitMirror v0.3.0 / verified 2026-12-06
+
+Command: -m pip check
+Exit: 0
+No broken requirements found.
+
+
+Command: --check static/app.js
+Exit: 0
+
+
+Command: -m py_compile tools/package_project.py tools/build_report.py tools/verify_vision.py
+Exit: 0

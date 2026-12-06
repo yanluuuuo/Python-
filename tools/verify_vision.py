@@ -50,7 +50,9 @@ def main():
                       http_image="PASS", http_blank="PASS", chinese_directory="PASS",
                       checked_at=datetime.now(timezone.utc).isoformat(), application_version=__version__,
                       note="Static-image integration checks; not a human counting accuracy benchmark")
-        (ROOT / "docs" / "vision_smoke.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+        evidence = ROOT / "docs" / "evidence"
+        evidence.mkdir(parents=True, exist_ok=True)
+        (evidence / "vision_smoke.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
         print(json.dumps(result, ensure_ascii=False, indent=2))
     finally:
         engine.close()

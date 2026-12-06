@@ -1,5 +1,6 @@
 """Render the editable submission Markdown to a readable, paginated PDF."""
 
+import argparse
 import re
 from html import escape
 from pathlib import Path
@@ -76,7 +77,9 @@ def table(rows):
     if count == 2:
         widths = [260, WIDTH - 260] if rows[0][0] == "API" else [125, WIDTH - 125]
     elif count == 3:
-        if rows[0][1] in ("分值", "用例数"):
+        if rows[0][0] == "视频":
+            widths = [132, 95, WIDTH-227]
+        elif rows[0][1] in ("分值", "用例数"):
             widths = [143, 38, WIDTH-181]
         elif rows[0][0] in ("工作内容", "工作"):
             widths = [150, 70, WIDTH-220]
@@ -85,6 +88,8 @@ def table(rows):
     elif count == 4:
         if rows[0][0] == "姓名":
             widths = [51, 62, 83, WIDTH-196]
+        elif rows[0][0] == "验证样例":
+            widths = [190] + [(WIDTH-190)/3] * 3
         else:
             widths = [98, 47, WIDTH-210, 65]
     elif count == 5:
@@ -112,6 +117,9 @@ def footer(canvas, doc):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Render the editable submission report to PDF.")
+    parser.add_argument("--output", type=Path, default=ROOT / "dist" / "FitMirror深蹲姿态训练助手_不报错队.pdf")
+    args = parser.parse_args()
     source = (DOCS / "提交文档.md").read_text(encoding="utf-8").splitlines()
     story, index = [], 0
     while index < len(source):
@@ -159,7 +167,8 @@ def main():
             story.append(Preformatted("\n".join(lines), code))
         else:
             story.append(para(line))
-    output = DOCS / "FitMirror深蹲姿态训练助手_不报错队.pdf"
+    output = args.output.resolve()
+    output.parent.mkdir(parents=True, exist_ok=True)
     doc = SimpleDocTemplate(str(output), pagesize=A4, rightMargin=50, leftMargin=50,
                             topMargin=52, bottomMargin=47, title="FitMirror深蹲姿态训练助手_不报错队",
                             author="张闻轩 2412097", subject="Python 综合课程设计应用型项目 v0.3")
