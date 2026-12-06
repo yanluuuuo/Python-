@@ -1,7 +1,7 @@
 {
   "application_version": "0.3.0",
   "observed_date": "2026-12-06",
-  "source": "Project owner supplied webcam demonstration; values read from displayed training history",
+  "source": "Training history displayed in the recorded webcam session",
   "profile": "standard",
   "count": 3,
   "qualified": 3,
@@ -29,5 +29,5 @@
   "original_database_export_provided": false,
   "statistical_accuracy_estimated": false,
   "video_location": "Course submission document, video presentation section; recordings not stored in GitHub",
-  "scope": "One recorded demonstration. This does not establish cross-person, camera or lighting accuracy."
+  "scope": "One standard-profile training session; accuracy across people, cameras and lighting conditions was not measured."
 }
